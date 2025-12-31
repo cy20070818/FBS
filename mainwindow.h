@@ -3,12 +3,6 @@
 
 #include <QMainWindow>
 
-QT_BEGIN_NAMESPACE
-namespace Ui {
-class MainWindow;
-}
-QT_END_NAMESPACE
-
 class MainWindow : public QMainWindow
 {
     Q_OBJECT
@@ -17,7 +11,24 @@ public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
 
+private slots:
+    // 查询航班
+    void openFlightSearch();
+
+    // 预订机票
+    void openBookingDialog();
+
+    // 办理退票
+    void openRefundDialog();
+
+    // 管理员
+    void openAdminLogin();
 private:
-    Ui::MainWindow *ui;
+    void setupMenuBar();
+    void setupStatusBar();
+    void setupCentralWidget();
+
+    bool adminLoggedIn = false;  // 管理员登录状态
 };
+
 #endif // MAINWINDOW_H
