@@ -24,6 +24,7 @@ private slots:
     // 管理员
     void openAdminLogin();
 private:
+    void init_data();
     void setupMenuBar();
     void setupStatusBar();
     void setupCentralWidget();

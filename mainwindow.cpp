@@ -1,22 +1,37 @@
 #include "mainwindow.h"
 #include <QMenu>
+#include<QMessageBox>
 #include <QMenuBar>
 #include <QLabel>
 #include <QStatusBar>
+#include<QListWidget>
+#include<QInputDialog>
+#include "flight_data.h"
+#include<string>
+struct data
+{
+    QString from, to, time;
+    int id;
+};
+std::vector<data> F;
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
 {
+    init_data();
     setFixedSize(600, 400);
     setWindowTitle("航班票务管理系统");
-
     setupStatusBar();
     setupMenuBar();
     setupCentralWidget();
 }
 
 MainWindow::~MainWindow() {}
-
+void MainWindow::init_data(){
+    F.push_back({"NEUQ01   → 上海 08:00 ¥1200",
+        "NEUQ02 北京 → 广州 10:30 ¥1100",
+        "NEUQ03 广州 → 北京 14:20 ¥1500"});
+}
 void MainWindow::setupStatusBar()
 {
     // 状态栏显示学校信息
@@ -66,12 +81,37 @@ void MainWindow::setupCentralWidget()
 
 // 1. 查询航班相关功能
 void MainWindow::openFlightSearch(){
+    QMessageBox::information(this, "提示", "航班信息展示");
+    setWindowTitle("航班列表");
+    resize(600, 400);
 
+    // 创建列表
+    QListWidget *list = new QListWidget(this);
+    setCentralWidget(list);
+
+    // 添加航班
+    list->addItem(QString("%1 %2").arg("123").arg("456"));
+    // 点击事件
+    connect(list, &QListWidget::itemClicked, [](QListWidgetItem *item) {
+        QMessageBox::information(nullptr, "航班", item->text());
+    });
 }
 
 // 2. 预订机票相关功能
-void MainWindow::openBookingDialog() {
-    // TODO: 新预订功能
+void MainWindow::openBookingDialog()
+{
+    // 1. 输入航班号
+    QString flightNo = QInputDialog::getText(this, "输入", "航班号：");
+    if (flightNo.isEmpty()) return;
+
+    // 2. 输入数量
+    bool ok;
+    int count = QInputDialog::getInt(this, "输入", "订票数量：", 1, 1, 10, 1, &ok);
+    if (!ok) return;
+
+    // 3. 显示结果
+    // QMessageBox::information(this, "预订",
+    // QString("航班：%1\n数量：%2").arg(flightNo).arg(count));
 }
 
 // 3. 办理退票相关功能

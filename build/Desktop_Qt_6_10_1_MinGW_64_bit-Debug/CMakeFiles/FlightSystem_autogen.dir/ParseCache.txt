@@ -379,3 +379,4 @@ D:/qt2/FlightSystem/mainwindow.h
  mdp:D:/qt2/FlightSystem/mainwindow.h
 D:/qt2/FlightSystem/main.cpp
 D:/qt2/FlightSystem/mainwindow.cpp
+D:/qt2/FlightSystem/flight_data.h
