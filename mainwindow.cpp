@@ -58,6 +58,7 @@ QString adminPassword = "123456";
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
 {
+    this->setWindowIcon(QIcon("2.png"));
     init_data();
     setFixedSize(600, 400);
     setWindowTitle("航班票务管理系统");

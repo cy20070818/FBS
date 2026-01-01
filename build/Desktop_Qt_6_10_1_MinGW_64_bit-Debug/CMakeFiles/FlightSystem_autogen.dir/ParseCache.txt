@@ -377,6 +377,6 @@ D:/qt2/FlightSystem/mainwindow.h
  mdp:D:/Qt1/Tools/mingw1310_64/x86_64-w64-mingw32/include/wchar.h
  mdp:D:/qt2/FlightSystem/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/FlightSystem_autogen/moc_predefs.h
  mdp:D:/qt2/FlightSystem/mainwindow.h
-D:/qt2/FlightSystem/mainwindow.cpp
 D:/qt2/FlightSystem/main.cpp
+D:/qt2/FlightSystem/mainwindow.cpp
 D:/qt2/FlightSystem/flight_data.h
