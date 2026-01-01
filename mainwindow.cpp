@@ -7,11 +7,10 @@
 #include<QListWidget>
 #include<QInputDialog>
 #include "flight_data.h"
-#include<string>
 struct data
 {
     QString from, to, time;
-    int id;
+    int id,remain;
 };
 std::vector<data> F;
 
@@ -28,9 +27,8 @@ MainWindow::MainWindow(QWidget *parent)
 
 MainWindow::~MainWindow() {}
 void MainWindow::init_data(){
-    F.push_back({"NEUQ01   → 上海 08:00 ¥1200",
-        "NEUQ02 北京 → 广州 10:30 ¥1100",
-        "NEUQ03 广州 → 北京 14:20 ¥1500"});
+    F.push_back({"gxg","kjl","10:00",1,10});
+    F.push_back({"gxg","kjl","10:01",2,10});
 }
 void MainWindow::setupStatusBar()
 {
@@ -90,7 +88,11 @@ void MainWindow::openFlightSearch(){
     setCentralWidget(list);
 
     // 添加航班
-    list->addItem(QString("%1 %2").arg("123").arg("456"));
+    for(const auto &f:F)
+        list->addItem(QString("第%1趟航班  %2  ->  %3  时间%4").arg(f.id)          // 数字自动转换
+                          .arg(f.from)
+                          .arg(f.to)
+                          .arg(f.time));
     // 点击事件
     connect(list, &QListWidget::itemClicked, [](QListWidgetItem *item) {
         QMessageBox::information(nullptr, "航班", item->text());
@@ -101,17 +103,21 @@ void MainWindow::openFlightSearch(){
 void MainWindow::openBookingDialog()
 {
     // 1. 输入航班号
-    QString flightNo = QInputDialog::getText(this, "输入", "航班号：");
-    if (flightNo.isEmpty()) return;
+    bool ok1;
+    int flightNo = QInputDialog::getInt(this, "输入", "航班号：",1,1,F.size(),1,&ok1);
+    if (!ok1) return;
 
     // 2. 输入数量
     bool ok;
-    int count = QInputDialog::getInt(this, "输入", "订票数量：", 1, 1, 10, 1, &ok);
+    int count = QInputDialog::getInt(this, "输入", "订票数量：", 1, 1, 100, 1, &ok);
     if (!ok) return;
-
-    // 3. 显示结果
-    // QMessageBox::information(this, "预订",
-    // QString("航班：%1\n数量：%2").arg(flightNo).arg(count));
+    if(F[flightNo-1].remain>=count){
+            F[flightNo-1].remain-=count;
+            //3. 显示结果
+            QMessageBox::information(this, "预订",
+            QString("航班：%1\n数量：%2 成功！").arg(flightNo,count));
+        }
+    else QMessageBox::information(this, "预定失败",QString("当前余票不足，预定失败！"));
 }
 
 // 3. 办理退票相关功能
